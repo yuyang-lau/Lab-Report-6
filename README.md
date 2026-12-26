@@ -2,6 +2,21 @@
 
 A teaching project that takes regression, classification and clustering models from data to deployment. Use the three ready-made projects, or **upload your own dataset**. **MLOps** means the practices that turn a model into a reliable service people can use.
 
+- **Repository:** https://github.com/yuyang-lau/Lab-Report-6
+- **Live web app:** https://lab-report-6.streamlit.app/
+- **CI status:** `test` and `docker` jobs passing on `main` (GitHub Actions)
+
+## Lab 6 Case Study (BSD3513)
+
+For **Lab Report 6**, this repository was used for a regression task predicting `Avg_Salary` on the California State Jobs dataset (`CalCareerData.csv` from Kaggle, cleaned locally to `data/calcareer_clean.csv` with 11,179 rows).
+
+| Run | Environment | Selected model | CV RMSE | MAE | Test RMSE | R² |
+|---|---|---|---|---|---|---|
+| CLI / MLflow (`train_custom`) | Local (`.venv` / `sqlite:///mlflow.db`) | Random Forest | 1470.85 | 399.30 | — | 0.715 |
+| Studio Cloud check | Streamlit Community Cloud | Random Forest | 1658.73 | 445.48 | 2067.29 | 0.6783 |
+
+- **Local-only / excluded files:** `mmm.py` (data-cleaning script) is intentionally excluded via `.gitignore`, `.venv` is kept outside Git and OneDrive, and `sqlite:///mlflow.db` is used for local tracking rather than Cloud inference.
+
 ## Two ways to use the app
 
 **1. Use your own data** (general projects). Upload a CSV or Excel file, then follow three steps:
